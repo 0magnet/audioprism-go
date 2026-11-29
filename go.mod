@@ -12,7 +12,7 @@ require (
 	github.com/hajimehoshi/ebiten/v2 v2.10.6
 	github.com/jfreymuth/pulse v0.1.3
 	github.com/quic-go/quic-go v0.66.0
-	github.com/quic-go/webtransport-go v0.13.0
+	github.com/quic-go/webtransport-go v0.14.0
 	github.com/spf13/cobra v1.10.2
 	golang.org/x/mobile v0.0.0-20261117202452-47699113848a
 	golang.org/x/net v0.63.0
@@ -78,7 +78,7 @@ require (
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/rymdport/portal v0.4.2 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
-	github.com/srwiley/oksvg v0.0.0-20261128051108-63f39d1445ed // indirect
+	github.com/srwiley/oksvg v0.0.0-20261128223155-6cfcc1719ad0 // indirect
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect

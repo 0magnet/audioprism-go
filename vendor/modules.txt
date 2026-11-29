@@ -449,7 +449,7 @@ github.com/quic-go/quic-go/qlog
 github.com/quic-go/quic-go/qlogwriter
 github.com/quic-go/quic-go/qlogwriter/jsontext
 github.com/quic-go/quic-go/quicvarint
-# github.com/quic-go/webtransport-go v0.13.0
+# github.com/quic-go/webtransport-go v0.14.0
 ## explicit; go 1.26.0
 github.com/quic-go/webtransport-go
 # github.com/rymdport/portal v0.4.2
@@ -466,8 +466,8 @@ github.com/spf13/cobra
 # github.com/spf13/pflag v1.1.0
 ## explicit; go 1.12
 github.com/spf13/pflag
-# github.com/srwiley/oksvg v0.0.0-20261128051108-63f39d1445ed
-## explicit; go 1.17
+# github.com/srwiley/oksvg v0.0.0-20261128223155-6cfcc1719ad0
+## explicit; go 1.26.0
 github.com/srwiley/oksvg
 # github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592
 ## explicit; go 1.17
