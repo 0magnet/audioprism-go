@@ -78,7 +78,7 @@ require (
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/rymdport/portal v0.4.2 // indirect
 	github.com/spf13/pflag v1.1.0 // indirect
-	github.com/srwiley/oksvg v0.0.0-20261128223155-6cfcc1719ad0 // indirect
+	github.com/srwiley/oksvg v0.0.0-20261130165831-0e2cd5f98f81 // indirect
 	github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
