@@ -60,14 +60,15 @@ var (
 	//go:embed bundle.wasm
 	wasmBinary []byte
 
-	wasmData               []byte
-	wasmPath               string
-	htmlPageTemplateData   htmlTemplateData
-	tmpl                   *htmpl.Template
-	err                    error
-	wasmExecLocation       = getGoRoot() + "/lib/wasm/wasm_exec.js"
-	tinygowasmExecLocation = strings.TrimSuffix(getGoRoot(), "go") + "tinygo" + "/targets/wasm_exec.js"
-	wasmExecScript         string
+	ogImage, ogTitle, ogDescription string
+	wasmData                        []byte
+	wasmPath                        string
+	htmlPageTemplateData            htmlTemplateData
+	tmpl                            *htmpl.Template
+	err                             error
+	wasmExecLocation                = getGoRoot() + "/lib/wasm/wasm_exec.js"
+	tinygowasmExecLocation          = strings.TrimSuffix(getGoRoot(), "go") + "tinygo" + "/targets/wasm_exec.js"
+	wasmExecScript                  string
 )
 
 // getGoRoot returns the GOROOT by executing 'go env GOROOT' command
@@ -81,6 +82,9 @@ func getGoRoot() string {
 }
 
 func init() {
+	RootCmd.Flags().StringVar(&ogImage, "og-image", "", "image file for link previews, served at /og-card with og and twitter card tags")
+	RootCmd.Flags().StringVar(&ogTitle, "og-title", "", "title for link previews, with --og-image")
+	RootCmd.Flags().StringVar(&ogDescription, "og-description", "", "description for link previews, with --og-image")
 	RootCmd.Flags().IntVarP(&webPort, "port", "p", 8080, "port to serve on")
 	RootCmd.Flags().StringVar(&webBind, "bind", "", "address to bind to; empty means every interface (e.g. 127.0.0.1 to serve only locally)")
 	RootCmd.Flags().BoolVarP(&showFPS, "fps", "s", false, "show fps in wasm display")
@@ -154,6 +158,16 @@ var RootCmd = &cobra.Command{
 		r1 := gin.New()
 		r1.Use(gin.Recovery())
 		r1.Use(loggingMiddleware())
+		if ogImage != "" {
+			ogBytes, ogErr := os.ReadFile(ogImage)
+			if ogErr != nil {
+				log.Fatalf("reading --og-image: %v", ogErr)
+			}
+			ogType := http.DetectContentType(ogBytes)
+			r1.GET(ogCardPath, func(c *gin.Context) {
+				c.Data(http.StatusOK, ogType, ogBytes)
+			})
+		}
 		r1.GET("/", func(c *gin.Context) {
 			c.Writer.Header().Set("Server", "")
 			c.Writer.Header().Set("Content-Type", "text/html;charset=utf-8")
@@ -230,8 +244,17 @@ var RootCmd = &cobra.Command{
 				htmlPageTemplateData.WasmBase64 = base64.StdEncoding.EncodeToString(wasmBinary)
 			}
 
+			var og map[string]string
+			if ogImage != "" {
+				scheme := "http"
+				if c.Request.TLS != nil || strings.EqualFold(c.GetHeader("X-Forwarded-Proto"), "https") {
+					scheme = "https"
+				}
+				og = map[string]string{"Image": scheme + "://" + c.Request.Host + ogCardPath, "Title": ogTitle, "Description": ogDescription}
+			}
 			tmplData := map[string]interface{}{
 				"Page": htmlPageTemplateData,
+				"OG":   og,
 			}
 			var result bytes.Buffer
 			err = tmpl.Execute(&result, tmplData)
@@ -698,6 +721,9 @@ const (
 	reset   = "\033[0m"
 )
 
+// ogCardPath is where the link preview image is served.
+const ogCardPath = "/og-card"
+
 type htmlTemplateData struct {
 	Title      string
 	WasmExecJs htmpl.JS
@@ -710,6 +736,13 @@ const indexHtmpl = `
 <head>
 <meta charset="utf-8">
 <title>{{.Page.Title}}</title>
+{{if .OG}}<meta property="og:type" content="website">
+<meta property="og:title" content="{{.OG.Title}}">
+<meta property="og:description" content="{{.OG.Description}}">
+<meta property="og:image" content="{{.OG.Image}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{.OG.Title}}">
+<meta name="twitter:image" content="{{.OG.Image}}">{{end}}
 <style>
 body, html {
 margin: 0;
