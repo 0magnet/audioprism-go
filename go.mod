@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	fyne.io/fyne/v2 v2.8.3
-	github.com/0magnet/calvin v0.0.1-0.20261125222219-4228c77b6748
+	github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265
 	github.com/0magnet/go-dsp v0.0.1-0.20261013221717-1ec76fa9affb
 	github.com/bitfield/script v0.25.2
 	github.com/gin-gonic/gin v1.12.0
@@ -19,8 +19,8 @@ require (
 )
 
 require (
-	github.com/0magnet/coloredcobra v1.0.4-0.20261012213101-faa6bd8f94c5 // indirect
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
+	github.com/ivanpirog/coloredcobra v1.0.2-0.20261108023330-9f19e1d2ab67 // indirect
 )
 
 require (

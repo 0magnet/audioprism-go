@@ -56,13 +56,10 @@ fyne.io/fyne/v2/widget
 fyne.io/systray
 fyne.io/systray/internal/generated/menu
 fyne.io/systray/internal/generated/notifier
-# github.com/0magnet/calvin v0.0.1-0.20261125222219-4228c77b6748
+# github.com/0magnet/calvin v0.0.1-0.20261202204712-d5f13fc85265
 ## explicit; go 1.26.0
 github.com/0magnet/calvin
 github.com/0magnet/calvin/clihelp
-# github.com/0magnet/coloredcobra v1.0.4-0.20261012213101-faa6bd8f94c5
-## explicit; go 1.26.0
-github.com/0magnet/coloredcobra
 # github.com/0magnet/go-dsp v0.0.1-0.20261013221717-1ec76fa9affb
 ## explicit; go 1.23.0
 github.com/0magnet/go-dsp/dsputils
@@ -371,6 +368,9 @@ github.com/itchyny/gojq
 # github.com/itchyny/timefmt-go v0.1.9
 ## explicit; go 1.24
 github.com/itchyny/timefmt-go
+# github.com/ivanpirog/coloredcobra v1.0.2-0.20261108023330-9f19e1d2ab67
+## explicit; go 1.15
+github.com/ivanpirog/coloredcobra
 # github.com/jeandeaual/go-locale v0.0.0-20250612000132-0ef82f21eade
 ## explicit; go 1.18
 github.com/jeandeaual/go-locale
