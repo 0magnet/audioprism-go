@@ -159,7 +159,7 @@ var RootCmd = &cobra.Command{
 		r1.Use(gin.Recovery())
 		r1.Use(loggingMiddleware())
 		if ogImage != "" {
-			ogBytes, ogErr := os.ReadFile(ogImage)
+			ogBytes, ogErr := os.ReadFile(ogImage) //nolint:gosec // the image the operator passed with --og-image
 			if ogErr != nil {
 				log.Fatalf("reading --og-image: %v", ogErr)
 			}
