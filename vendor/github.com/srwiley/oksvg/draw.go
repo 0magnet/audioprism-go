@@ -331,6 +331,22 @@ var (
 				switch attr.Name.Local {
 				case "offset":
 					stop.Offset, err = readFraction(attr.Value)
+				case "style":
+					for _, style := range strings.Split(attr.Value, ";") {
+						keyValue := strings.SplitN(style, ":", 2)
+						if len(keyValue) != 2 {
+							continue
+						}
+						key := strings.TrimSpace(keyValue[0])
+						value := strings.TrimSpace(keyValue[1])
+						switch key {
+						case "stop-color":
+							//todo: add current color inherit
+							stop.StopColor, err = ParseSVGColor(value)
+						case "stop-opacity":
+							stop.Opacity, err = parseFloat(value, 64)
+						}
+					}
 				case "stop-color":
 					//todo: add current color inherit
 					stop.StopColor, err = ParseSVGColor(attr.Value)

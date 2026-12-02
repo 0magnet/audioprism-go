@@ -466,7 +466,7 @@ github.com/spf13/cobra
 # github.com/spf13/pflag v1.1.0
 ## explicit; go 1.12
 github.com/spf13/pflag
-# github.com/srwiley/oksvg v0.0.0-20261130165831-0e2cd5f98f81
+# github.com/srwiley/oksvg v0.0.0-20261130192221-7226c6c68bde
 ## explicit; go 1.26.0
 github.com/srwiley/oksvg
 # github.com/srwiley/rasterx v0.0.0-20261128054241-78f2104be592
@@ -532,7 +532,7 @@ golang.org/x/crypto/chacha20poly1305
 golang.org/x/crypto/internal/alias
 golang.org/x/crypto/internal/poly1305
 golang.org/x/crypto/sha3
-# golang.org/x/exp/shiny v0.0.0-20261128033645-f63ec7c7eed0
+# golang.org/x/exp/shiny v0.0.0-20261201173642-769317750722
 ## explicit; go 1.26.0
 golang.org/x/exp/shiny/driver/gldriver
 golang.org/x/exp/shiny/driver/internal/drawer
@@ -637,11 +637,12 @@ google.golang.org/protobuf/proto
 google.golang.org/protobuf/reflect/protoreflect
 google.golang.org/protobuf/reflect/protoregistry
 google.golang.org/protobuf/runtime/protoiface
-# mvdan.cc/sh/v3 v3.14.1
+# mvdan.cc/sh/v3 v3.15.0
 ## explicit; go 1.26.0
 mvdan.cc/sh/v3/expand
 mvdan.cc/sh/v3/fileutil
 mvdan.cc/sh/v3/internal
+mvdan.cc/sh/v3/internal/arithm
 mvdan.cc/sh/v3/pattern
 mvdan.cc/sh/v3/shell
 mvdan.cc/sh/v3/syntax
