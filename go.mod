@@ -14,7 +14,7 @@ require (
 	github.com/quic-go/quic-go v0.66.0
 	github.com/quic-go/webtransport-go v0.14.0
 	github.com/spf13/cobra v1.10.2
-	golang.org/x/mobile v0.0.0-20261117202452-47699113848a
+	golang.org/x/mobile v0.0.0-20261202152028-1141fba19917
 	golang.org/x/net v0.63.0
 )
 
