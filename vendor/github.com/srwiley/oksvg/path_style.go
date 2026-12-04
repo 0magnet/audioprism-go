@@ -1,7 +1,5 @@
 // Copyright 2017 The oksvg Authors. All rights reserved.
 // created: 2/12/2017 by S.R.Wiley
-//
-// utils.go implements translation of an SVG2.0 path into a rasterx Path.
 
 package oksvg
 
@@ -23,6 +21,8 @@ type PathStyle struct {
 	LineCap                           rasterx.CapFunc
 	LineJoin                          rasterx.JoinMode
 	mAdder                            rasterx.MatrixAdder // current transform
+	fontIndex                         int                 // index into IconCursor.fonts
+	currentColor                      color.Color         // the color property, used by currentColor
 }
 
 // styleAttribute describes draw options, such as {"fill":"black"; "stroke":"white"}.
@@ -32,4 +32,5 @@ type styleAttribute = map[string]string
 // full opacity, no stroke, ButtCap line end and Miter line connect.
 var DefaultStyle = PathStyle{1.0, 1.0, 2.0, 0.0, 20.0, nil, false,
 	color.NRGBA{0x00, 0x00, 0x00, 0xff}, nil,
-	nil, nil, rasterx.ButtCap, rasterx.Miter, rasterx.MatrixAdder{M: rasterx.Identity}}
+	nil, nil, rasterx.ButtCap, rasterx.Miter, rasterx.MatrixAdder{M: rasterx.Identity}, 0,
+	color.NRGBA{0x00, 0x00, 0x00, 0xff}}
