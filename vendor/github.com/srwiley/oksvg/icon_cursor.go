@@ -49,6 +49,8 @@ type (
 		fonts        []Ttx
 		textX, textY float64 // current text pen position
 		currentDef   []definition
+		// activeUses is the set of href ids whose <use> expansion is in progress.
+		activeUses map[string]bool
 	}
 )
 
@@ -229,6 +231,13 @@ func (c *IconCursor) readStyleAttr(curStyle *PathStyle, k, v string) error {
 		var err error
 		curStyle.fillerColor, err = ParseSVGColor(v)
 		return err
+	case "fill-rule":
+		switch v {
+		case "nonzero":
+			curStyle.UseNonZeroWinding = true
+		case "evenodd":
+			curStyle.UseNonZeroWinding = false
+		}
 	case "stroke":
 		gradient, ok := c.ReadGradURL(v, curStyle.linerColor)
 		if ok {
