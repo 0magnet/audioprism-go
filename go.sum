@@ -199,8 +199,8 @@ golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACk
 golang.org/x/crypto v0.0.0-20210921155107-089bfa567519/go.mod h1:GvvjBRRGRdwPK5ydBHafDWAxML/pGHZbMvKqRZ5+Abc=
 golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
 golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
-golang.org/x/exp/shiny v0.0.0-20261204235906-32bfc6760be1 h1:lnAxtPnFQD4ztIvr8ERJedNuTD5fcqawiq3gRqbrN2g=
-golang.org/x/exp/shiny v0.0.0-20261204235906-32bfc6760be1/go.mod h1:PlFR9StaEp5crRgynMOICwNY6fDmY2YauAW8l0SqiTY=
+golang.org/x/exp/shiny v0.0.0-20261206190424-7640f1e0f9bf h1:be4SlzGtXm0YHb4o5tFmvp8c+Vy5mX8u2eQjJacdvmA=
+golang.org/x/exp/shiny v0.0.0-20261206190424-7640f1e0f9bf/go.mod h1:PlFR9StaEp5crRgynMOICwNY6fDmY2YauAW8l0SqiTY=
 golang.org/x/image v0.48.0 h1:1AvuPcuoOTJpA7s4VZ5umrb90T3So0rkB/bSGmxkxik=
 golang.org/x/image v0.48.0/go.mod h1:mmtg64iqJKGqEgy+r13dfybl85tmxUd2lMnmaiSdWYY=
 golang.org/x/mobile v0.0.0-20261202152028-1141fba19917 h1:iHPKNhyhIkhaJq2LJrBUuPNCvtQaOUsz4KS8jHn+2xw=
