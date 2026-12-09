@@ -25,7 +25,7 @@ jobs:
       # so those three need their development packages present as well or the
       # package does not compile at all. Gio (the g frontend) adds EGL, GLES,
       # Vulkan and xkbcommon-x11, its documented Linux build deps.
-      - run: sudo apt-get update && sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev libasound2-dev libwayland-dev libxkbcommon-dev wayland-protocols libsdl2-dev libfftw3-dev libpulse-dev libegl-dev libgles-dev libvulkan-dev libxkbcommon-x11-dev
+      - run: sudo apt-get update && sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev libasound2-dev libwayland-dev libxkbcommon-dev wayland-protocols libsdl2-dev libfftw3-dev libpulse-dev libegl-dev libgles-dev libvulkan-dev libxkbcommon-x11-dev libx11-xcb-dev
       # make test, not go test ./...: it recurses into nested modules and falls
       # back to the js/wasm tests under Node where nothing builds for the host,
       # which is the whole of some of these repos.
@@ -46,7 +46,7 @@ jobs:
       # glfw, so it needs the X11, GL and ALSA development headers that a bare
       # runner does not have. These are fyne's documented Linux build deps plus
       # the sound one.
-      - run: sudo apt-get update && sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev libasound2-dev libwayland-dev libxkbcommon-dev wayland-protocols libsdl2-dev libfftw3-dev libpulse-dev libegl-dev libgles-dev libvulkan-dev libxkbcommon-x11-dev
+      - run: sudo apt-get update && sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev libasound2-dev libwayland-dev libxkbcommon-dev wayland-protocols libsdl2-dev libfftw3-dev libpulse-dev libegl-dev libgles-dev libvulkan-dev libxkbcommon-x11-dev libx11-xcb-dev
       - name: install golangci-lint
         # The installer is taken at the same tag as the binary it installs.
         # Fetching it from master broke every run here: that script matches the
