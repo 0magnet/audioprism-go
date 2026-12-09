@@ -50,11 +50,30 @@ WebSocket URL, such as the one `w` serves, instead of the local sound server.
 `g --bench N` and the `w` page's `?bench=N` draw the same test signal
 (`pkg/benchsignal`: a log sweep, a 440 Hz tone and quiet noise, made in real
 time), skip the first second, then report N seconds of frame statistics as one
-line of JSON (`pkg/framestats`). `g` prints it and exits; the page logs it to
-the console and leaves it in `window.benchReport`. `cmd/a/gio/wasm` is `g`'s
-view built for the browser, with the same `?bench=N`. Nothing serves it yet:
-build it with `GOOS=js GOARCH=wasm go build ./cmd/a/gio/wasm` and serve it
-beside `wasm_exec.js` on a page with a `<div id="giowindow">`.
+line of JSON (`pkg/framestats`). `g` prints it and exits. A page logs it to the
+console, leaves it in `window.benchReport` and posts it to `w`'s
+`/bench-report`, which prints it or appends it to the `--bench-out` file.
+
+A second scene measures what a control panel like
+[chaosrack](https://github.com/0magnet/chaosrack)'s costs: 300 knobs, each with
+a pointer, a ring of 15 LEDs and a dot-matrix readout, every value moving every
+frame as a function of time alone (`pkg/knobgrid`). Open it with
+
+    go run . g --scene knobs
+
+It runs until the window is closed or Q is pressed, and needs no sound server.
+`--bench N` measures it as it does the spectrogram.
+
+`w` serves the other contenders beside the spectrogram at `/`:
+
+| path | what |
+|---|---|
+| `/knobs` | the knob grid in the DOM from Go, built as chaosrack builds its knobs (`cmd/a/wasm/knobs`, embedded, rebuilt by `w gen`) |
+| `/gio` | `g`'s view built for the browser (`cmd/a/gio/wasm`), Gio drawing into WebGL; `?scene=knobs` for the knob grid. About 14 MB, so it is compiled on request and served only with `--dev`, from the repository root |
+
+`scripts/bench-frontends.sh` runs every contender of both scenes, interleaved,
+each in a session of its own, and reports fps, frame times, CPU and memory per
+run and their medians. `-r` sets the runs, `-s` the seconds of each run.
 
 `w` serves on port 8080 by default (`-p/--port`, `--bind` to limit the
 address). `--dev` and `--tinygo` compile the wasm from source (`--wpath` names
@@ -213,6 +232,7 @@ Flags:
       --magnitude-min float      magnitude minimum
       --magnitude-scale string   magnitude scale: log, linear (default "log")
       --overlap float            samples overlap percentage (5-95), or a ratio (0.05-0.95) (default 0.5)
+      --scene string             what to draw: spectrogram, or knobs, a panel of 300 knobs with LED rings and readouts moving every frame (default "spectrogram")
   -u, --up int                   fps rate - 0 unlimits (default 60)
   -k, --websocket string         websocket url (i.e. 'ws://127.0.0.1:8080/ws')
   -x, --width int                initial window width (default 640)
@@ -292,6 +312,7 @@ Usage:
   audioprism w
 
 Flags:
+      --bench-out string        append the frame statistics the benchmark pages post to /bench-report to this file, one JSON line each; empty prints them
       --bind string             address to bind to; empty means every interface (e.g. 127.0.0.1 to serve only locally)
   -d, --dev[=true|false]        compile wasm from source
   -D, --dir string              stream audio files from this directory (via ffmpeg) instead of pulseaudio
