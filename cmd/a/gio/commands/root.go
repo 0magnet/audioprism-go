@@ -30,6 +30,7 @@ func Command() *cobra.Command {
 		dftSize      int
 		overlap      float64
 		benchSamples int
+		scene        string
 	)
 	cmd := &cobra.Command{
 		SilenceErrors:         true,
@@ -38,7 +39,7 @@ func Command() *cobra.Command {
 		DisableFlagsInUseLine: true,
 		Use:                   "g",
 		Short:                 "with gio",
-		Run: func(_ *cobra.Command, _ []string) {
+		Run: func(cmd *cobra.Command, _ []string) {
 			sg.S.SetColorByName(colors)
 			sg.S.SetWindowByName(winFunc)
 			sg.S.SetScaleByName(magScale)
@@ -47,6 +48,10 @@ func Command() *cobra.Command {
 			sg.S.SetDFTSize(dftSize)
 			sg.S.SetOverlap(sg.OverlapFromFlag(overlap))
 			opt := ui.Options{Width: w, Height: h, FPSLimit: u, ShowFPS: s, Source: ui.PulseSource, Frontend: "gio-native"}
+			if scene == ui.SceneKnobs && !cmd.Flags().Changed("width") && !cmd.Flags().Changed("height") {
+				opt.Width, opt.Height = 0, 0
+			}
+			opt.Scene = scene
 			if k != "" {
 				opt.Source = ui.WebSocketSource(k)
 			}
@@ -71,6 +76,7 @@ func Command() *cobra.Command {
 	f.StringVarP(&k, "websocket", "k", "", "websocket url (i.e. 'ws://127.0.0.1:8080/ws')")
 	f.IntVar(&bench, "bench", 0, "draw the benchmark signal for this many seconds, then print the frame statistics as JSON and exit")
 	f.IntVar(&benchSamples, "bench-chunk", 512, "samples per chunk of the benchmark signal")
+	f.StringVar(&scene, "scene", ui.SceneSpectrogram, "what to draw: spectrogram, or knobs, a panel of 300 knobs with LED rings and readouts moving every frame")
 	f.StringVar(&colors, "colors", "heat", "color scheme: heat, blue, grayscale, turbo, viridis, magma")
 	f.StringVar(&winFunc, "window", "hann", "window function: hann, hamming, bartlett, rectangular")
 	f.StringVar(&magScale, "magnitude-scale", "log", "magnitude scale: log, linear")

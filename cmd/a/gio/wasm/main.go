@@ -2,7 +2,8 @@
 
 // Package main is the Gio spectrogram built for the browser, where Gio draws
 // into a WebGL canvas. It draws benchsignal's signal: ?bench=N reports the
-// frame statistics after N seconds, as the w page's ?bench=N does.
+// frame statistics after N seconds, as the w page's ?bench=N does, and
+// ?scene=knobs draws the knob grid instead of the spectrogram.
 package main
 
 import (
@@ -38,9 +39,11 @@ func main() {
 			benchsignal.Stream(sg.SampleRate, 512, push, stop)
 		},
 		Report: func(r framestats.Report) {
-			js.Global().Get("console").Call("log", r.JSON())
-			js.Global().Set("benchReport", r.JSON())
+			r.PublishToPage()
 		},
+	}
+	if query.Call("get", "scene").String() == ui.SceneKnobs {
+		opt.Scene, opt.Width, opt.Height = ui.SceneKnobs, 0, 0
 	}
 	if w, h := param("w"), param("h"); w > 0 && h > 0 {
 		opt.Width, opt.Height = w, h

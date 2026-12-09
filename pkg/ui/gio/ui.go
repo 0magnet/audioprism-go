@@ -26,6 +26,7 @@ import (
 	"github.com/0magnet/gio/widget/material"
 
 	"github.com/0magnet/audioprism-go/pkg/framestats"
+	"github.com/0magnet/audioprism-go/pkg/knobgrid"
 	sg "github.com/0magnet/audioprism-go/pkg/spectrogram"
 )
 
@@ -45,6 +46,8 @@ type Options struct {
 	// hands the frame statistics to Report.
 	BenchSeconds int
 	Report       func(framestats.Report)
+	// Scene is what to draw: SceneSpectrogram, the default, or SceneKnobs.
+	Scene string
 	// Frontend names this build in the report.
 	Frontend string
 }
@@ -55,13 +58,20 @@ const benchWarmup = time.Second
 // Run opens the window and returns when it closes. It must be called from
 // the main goroutine, which Gio's app.Main takes over on some platforms.
 func Run(opt Options) {
+	if opt.Scene == SceneKnobs && (opt.Width <= 0 || opt.Height <= 0) {
+		opt.Width, opt.Height = knobgrid.Width, knobgrid.Height
+	}
 	if opt.Width <= 0 || opt.Height <= 0 {
 		opt.Width, opt.Height = 640, 480
 	}
 	w := new(app.Window)
 	w.Option(app.Title("audioprism-gio"), app.Size(unit.Dp(float32(opt.Width)), unit.Dp(float32(opt.Height))))
 	go func() {
-		loop(w, opt)
+		if opt.Scene == SceneKnobs {
+			knobsLoop(w, opt)
+		} else {
+			loop(w, opt)
+		}
 		if opt.BenchSeconds == 0 {
 			exit()
 		}
@@ -274,6 +284,7 @@ func loop(w *app.Window, opt Options) {
 			stats.Frame(now, len(fresh))
 			if opt.BenchSeconds > 0 && now.Sub(started) >= benchWarmup+time.Duration(opt.BenchSeconds)*time.Second {
 				rep := stats.Report(opt.Frontend)
+				rep.Scene = SceneSpectrogram
 				if opt.Report != nil {
 					opt.Report(rep)
 				} else {
