@@ -6,6 +6,7 @@ package commands
 import (
 	"bytes"
 	"log"
+	"regexp"
 	"text/template"
 
 	"github.com/0magnet/calvin"
@@ -46,7 +47,7 @@ var genCmd = &cobra.Command{
 			log.Fatal("Error parsing template:", err)
 		}
 		// don't overwrite custom implementations
-		dirs, err := script.ListFiles(path).Basename().Reject("wasm").Slice()
+		dirs, err := script.ListFiles(path).Basename().RejectRegexp(regexp.MustCompile(`^(wasm|gio)$`)).Slice()
 		if err != nil {
 			log.Fatal(err)
 		}

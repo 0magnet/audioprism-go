@@ -141,8 +141,11 @@ func main() {
 	}
 
 	applySettingsFromQuery()
+	benchFromQuery()
 
-	initAudioPlayback()
+	if benchSeconds == 0 {
+		initAudioPlayback()
+	}
 
 	// outputLatencySamples accounts for the OS/HW buffer between the audio
 	// engine's destination and the actual speaker. Without this the spectrogram
@@ -162,7 +165,11 @@ func main() {
 	}
 	// The WebSocket unless ?audio=wt asked for WebTransport, and the
 	// WebSocket again if WebTransport cannot be had. See wt.go.
-	initAudioTransport()
+	if benchSeconds > 0 {
+		benchSource()
+	} else {
+		initAudioTransport()
+	}
 	initGL()
 	initShaders()
 	spectexture()
@@ -989,6 +996,9 @@ func renderSpect(_ float64) {
 		}
 	}
 	cutoff := samplesEst - outputLatencySamples
+	if benchSeconds != 0 {
+		cutoff = 1 << 62
+	}
 	stepSize := int64(sg.S.StepSize())
 	drained := 0
 	if cutoff > 0 && len(columnQueue) > 0 {
@@ -1018,6 +1028,9 @@ func renderSpect(_ float64) {
 	gl.Call("uniform1f", uOffset, float64(texCol)/float64(w))
 	setupVertexAttribs()
 	gl.Call("drawArrays", glTypes.TriangleStrip, 0, 4)
+	if benchSeconds > 0 {
+		benchFrame(drained)
+	}
 	if showfps != "" {
 		updateFPSDisplay()
 	}

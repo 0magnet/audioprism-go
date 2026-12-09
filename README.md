@@ -14,33 +14,47 @@ scheme that follows the same black-blue-green-yellow-red-white progression.
 What is not: the DFT and window functions come from
 [go-dsp](https://github.com/0magnet/go-dsp) rather than FFTW; there are six
 color schemes here, three of them published perceptually uniform colormaps that
-audioprism does not have; and the whole of the rest of this -- four live frontends
-(Fyne, gomobile, tcell and WebAssembly), audio over WebSocket and
+audioprism does not have; and the whole of the rest of this -- five live frontends
+(Gio, Fyne, tcell, WebAssembly and Ebiten), audio over WebSocket and
 WebTransport, the offline PNG renderer and the CLI -- has no counterpart in it,
 which is built on SDL2, FFTW and ImageMagick with a thread-per-stage design.
 
 ## Frontends
 
-Each is a subcommand of the root command. The live ones take the same spectrogram
+Each is a subcommand of the root command, except the two Fyne ones, which are
+in a binary of their own, `audioprism-fyne` (`go build ./cmd/audioprism-fyne`).
+A first build with Fyne takes 10 to 15 minutes, and keeping it out lets
+`go build .` skip it. The live ones take the same spectrogram
 flags (`--colors`, `--window`, `--magnitude-scale`, `--magnitude-min`,
 `--magnitude-max`, `--dft-size`, `--overlap`), plus `-x/--width` and
-`-y/--height` (640x480 by default), `-u/--up` for the frame rate, `-b/--buf` for
-the audio buffer and `-s/--fps` to show the rate.
+`-y/--height` (640x480 by default), `-u/--up` for the frame rate and `-s/--fps`
+to show the rate. All but `g` also take `-b/--buf` for the audio buffer.
 
 | command | frontend |
 |---|---|
-| `f` | [Fyne](https://github.com/fyne-io/fyne) |
+| `g` | [Gio](https://gioui.org), from the [0magnet/gio](https://github.com/0magnet/gio) fork; needs cgo on Linux, so it is absent from builds without it |
 | `t` | [Tcell](https://github.com/gdamore/tcell), in the terminal |
 | `w` | WebAssembly: serves a page that draws the spectrogram in the browser |
-| `m` | [Go mobile](https://pkg.go.dev/golang.org/x/mobile); needs cgo, so it is absent from builds without it |
 | `p` | not live: `p <WAV in> <image out>` renders a WAV file to a PNG or JPEG |
-| `xy` | an X-Y oscilloscope for stereo audio, described in [cmd/xy/README.md](cmd/xy/README.md) |
-| `xy-ebiten` | the same scope drawn with [Ebiten](https://ebitengine.org), described in [xy/README.md](xy/README.md) |
+| `xy-ebiten` | an X-Y oscilloscope for stereo audio drawn with [Ebiten](https://ebitengine.org), described in [xy/README.md](xy/README.md) |
 | `c` | the spectrogram in C (SDL2, FFTW3, PulseAudio); needs cgo and those libraries |
 | `lorenz`, `testimg`, `testtxt` | test-signal generators that write PCM to stdout (below) |
+| `audioprism-fyne f` | [Fyne](https://github.com/fyne-io/fyne) |
+| `audioprism-fyne xy` | the X-Y scope drawn with Fyne, described in [cmd/xy/README.md](cmd/xy/README.md) |
 
-`f`, `t` and `m` take `-k/--websocket` to read audio from a WebSocket URL, such
-as the one `w` serves, instead of the local sound server.
+`g`, `t` and `audioprism-fyne f` take `-k/--websocket` to read audio from a
+WebSocket URL, such as the one `w` serves, instead of the local sound server.
+
+### Benchmark mode
+
+`g --bench N` and the `w` page's `?bench=N` draw the same test signal
+(`pkg/benchsignal`: a log sweep, a 440 Hz tone and quiet noise, made in real
+time), skip the first second, then report N seconds of frame statistics as one
+line of JSON (`pkg/framestats`). `g` prints it and exits; the page logs it to
+the console and leaves it in `window.benchReport`. `cmd/a/gio/wasm` is `g`'s
+view built for the browser, with the same `?bench=N`. Nothing serves it yet:
+build it with `GOOS=js GOARCH=wasm go build ./cmd/a/gio/wasm` and serve it
+beside `wasm_exec.js` on a page with a `<div id="giowindow">`.
 
 `w` serves on port 8080 by default (`-p/--port`, `--bind` to limit the
 address). `--dev` and `--tinygo` compile the wasm from source (`--wpath` names
@@ -122,14 +136,16 @@ ffmpeg -f lavfi -i "aevalsrc=sin(2*PI*100*exp(t/2)*t):d=10" -f pulse default
 
 ## Help Menus
 
-Output of `go run . --help` and of `--help` on each subcommand:
+Output of `--help` on both binaries and on each subcommand:
 
 ```
 $ go run . --help
 ┌─┐┬ ┬┌┬┐┬┌─┐┌─┐┬─┐┬┌─┐┌┬┐
 ├─┤│ │ ││││ │├─┘├┬┘│└─┐│││
 ┴ ┴└─┘─┴┘┴└─┘┴  ┴└─┴└─┘┴ ┴
-built with go1.27.2-X:nodwarf5
+version v0.0.1-0.20261209191107-3d8b4260943e+dirty
+built 2026-12-09T19:11:07Z
+built with go1.27.3-X:nodwarf5
 
 Audio Spectrogram Visualization
 
@@ -139,21 +155,19 @@ Usage:
 
 Available Commands:
   c                          spectrogram implemented in C (SDL2, FFTW3, PulseAudio)
-  f                          with fyne
+  g                          with gio
   help                       Help about any command
   lorenz                     stream a Lorenz attractor as float32 stereo PCM on stdout
-  m                          with gomobile
   p                          render a WAV file to a spectrogram image
   t                          with tcell
   testimg                    play letter.png as frequencies (16-bit PCM on stdout)
   testtxt                    sweep tones as 16-bit PCM on stdout
   w                          with wasm via websockets
-  xy                         X-Y Audio scope
   xy-ebiten                  X-Y Audio scope with Ebiten
 
 Flags:
-  -b, --bv     print the main module's version
-  -d, --info   print runtime/debug.BuildInfo
+  -b, --bv[=true|false]     print the main module's version
+  -d, --info[=true|false]   print runtime/debug.BuildInfo
 
 Use "audioprism [command] --help" for more information about a command.
 
@@ -167,32 +181,33 @@ Usage:
   audioprism c
 
 Flags:
-      --colors string            color scheme: heat, blue, grayscale (this build is the C one; turbo, viridis and magma are Go-side only) (default "heat")
-      --dft-size int             DFT size (power of 2) (default 1024)
-      --fullscreen               start in fullscreen
-      --height int               window height (default 480)
-      --magnitude-max float      magnitude maximum (default 45)
-      --magnitude-min float      magnitude minimum
-      --magnitude-scale string   magnitude scale: log, linear (default "log")
-      --overlap float            overlap ratio (0.05-0.95) (default 0.5)
-      --sample-rate int          audio sample rate (default 24000)
-      --width int                window width (default 640)
-      --window string            window function: hann, hamming, bartlett, rectangular (default "hann")
+      --colors string             color scheme: heat, blue, grayscale (this build is the C one; turbo, viridis and magma are Go-side only) (default "heat")
+      --dft-size int              DFT size (power of 2) (default 1024)
+      --fullscreen[=true|false]   start in fullscreen
+      --height int                window height (default 480)
+      --magnitude-max float       magnitude maximum (default 45)
+      --magnitude-min float       magnitude minimum
+      --magnitude-scale string    magnitude scale: log, linear (default "log")
+      --overlap float             overlap ratio (0.05-0.95) (default 0.5)
+      --sample-rate int           audio sample rate (default 24000)
+      --width int                 window width (default 640)
+      --window string             window function: hann, hamming, bartlett, rectangular (default "hann")
 
-$ go run . f --help
-┌─┐┬ ┬┌┐┌┌─┐
-├┤ └┬┘│││├┤ 
-└   ┴ ┘└┘└─┘
-Audio Spectrogram Visualization with Fyne GUI
+$ go run . g --help
+┌─┐┬┌─┐
+│ ┬││ │
+└─┘┴└─┘
+Audio Spectrogram Visualization with Gio GUI
 
 Usage:
-  audioprism f
+  audioprism g
 
 Flags:
-  -b, --buf int                  size of audio buffer (default 32768)
+      --bench int                draw the benchmark signal for this many seconds, then print the frame statistics as JSON and exit
+      --bench-chunk int          samples per chunk of the benchmark signal (default 512)
       --colors string            color scheme: heat, blue, grayscale, turbo, viridis, magma (default "heat")
       --dft-size int             DFT size (power of 2, 64-8192) (default 1024)
-  -s, --fps                      show fps
+  -s, --fps[=true|false]         show fps
   -y, --height int               initial window height (default 480)
       --magnitude-max float      magnitude maximum (default 45)
       --magnitude-min float      magnitude minimum
@@ -208,30 +223,6 @@ stream a Lorenz attractor as float32 stereo PCM on stdout
 
 Usage:
   audioprism lorenz
-
-$ go run . m --help
-┌─┐┌─┐┌┬┐┌─┐┌┐ ┬┬  ┌─┐
-│ ┬│ │││││ │├┴┐││  ├┤ 
-└─┘└─┘┴ ┴└─┘└─┘┴┴─┘└─┘
-Audio Spectrogram Visualization with golang.org/x/mobile GUI
-
-Usage:
-  audioprism m
-
-Flags:
-  -b, --buf int                  size of audio buffer (default 32768)
-      --colors string            color scheme: heat, blue, grayscale, turbo, viridis, magma (default "heat")
-      --dft-size int             DFT size (power of 2, 64-8192) (default 1024)
-  -s, --fps                      show fps
-  -y, --height int               initial window height (default 480)
-      --magnitude-max float      magnitude maximum (default 45)
-      --magnitude-min float      magnitude minimum
-      --magnitude-scale string   magnitude scale: log, linear (default "log")
-      --overlap float            samples overlap percentage (5-95), or a ratio (0.05-0.95) (default 0.5)
-  -u, --up int                   fps rate - 0 unlimits (default 60)
-  -k, --websocket string         websocket url (i.e. 'ws://127.0.0.1:8080/ws')
-  -x, --width int                initial window width (default 640)
-      --window string            window function: hann, hamming, bartlett, rectangular (default "hann")
 
 $ go run . p --help
 ┌─┐┌┐┌┌─┐
@@ -268,7 +259,7 @@ Flags:
   -b, --buf int                  size of audio buffer (default 32768)
       --colors string            color scheme: heat, blue, grayscale, turbo, viridis, magma (default "heat")
       --dft-size int             DFT size (power of 2, 64-8192) (default 1024)
-  -s, --fps                      show fps
+  -s, --fps[=true|false]         show fps
   -y, --height int               initial window height (default 480)
       --magnitude-max float      magnitude maximum (default 45)
       --magnitude-min float      magnitude minimum
@@ -301,28 +292,22 @@ Usage:
   audioprism w
 
 Flags:
-      --bind string      address to bind to; empty means every interface (e.g. 127.0.0.1 to serve only locally)
-  -d, --dev              compile wasm from source
-  -D, --dir string       stream audio files from this directory (via ffmpeg) instead of pulseaudio
-  -s, --fps              show fps in wasm display
-  -y, --height int       height of spectrogram display - set on wasm compilation (default 480)
-  -p, --port int         port to serve on (default 8080)
-  -S, --shuffle          shuffle the playlist (only with --dir)
-  -t, --tinygo           compile wasm from source with tinygo
-  -x, --width int        width of spectrogram display - set on wasm compilation (default 640)
-  -w, --wpath string     path to wasm source in dev mode (default "cmd/a/wasm/wasm/b.go")
-      --wt               also offer the audio over WebTransport (HTTP/3 over QUIC, UDP) for ?audio=wt; the WebSocket is unaffected and stays the default, and a WebTransport that fails to start is logged rather than fatal (default true)
-      --wt-path string   WebTransport endpoint path (default "/wt")
-      --wt-port int      UDP port for WebTransport (0 = the same number as --port; QUIC is UDP so the numbers can be shared, and sharing them keeps the browser's origin check happy)
-
-$ go run . xy --help
-─┐ ┬┬ ┬
-┌┴┬┘└┬┘
-┴ └─ ┴ 
-X-Y Audio Oscilloscope
-
-Usage:
-  audioprism xy
+      --bind string             address to bind to; empty means every interface (e.g. 127.0.0.1 to serve only locally)
+  -d, --dev[=true|false]        compile wasm from source
+  -D, --dir string              stream audio files from this directory (via ffmpeg) instead of pulseaudio
+  -s, --fps[=true|false]        show fps in wasm display
+  -y, --height int              height of spectrogram display - set on wasm compilation (default 480)
+      --og-description string   description for link previews, with --og-image
+      --og-image string         image file for link previews, served at /og-card with og and twitter card tags
+      --og-title string         title for link previews, with --og-image
+  -p, --port int                port to serve on (default 8080)
+  -S, --shuffle[=true|false]    shuffle the playlist (only with --dir)
+  -t, --tinygo[=true|false]     compile wasm from source with tinygo
+  -x, --width int               width of spectrogram display - set on wasm compilation (default 640)
+  -w, --wpath string            path to wasm source in dev mode (default "cmd/a/wasm/wasm/b.go")
+      --wt[=true|false]         also offer the audio over WebTransport (HTTP/3 over QUIC, UDP) for ?audio=wt; the WebSocket is unaffected and stays the default, and a WebTransport that fails to start is logged rather than fatal (default true)
+      --wt-path string          WebTransport endpoint path (default "/wt")
+      --wt-port int             UDP port for WebTransport (0 = the same number as --port; QUIC is UDP so the numbers can be shared, and sharing them keeps the browser's origin check happy)
 
 $ go run . xy-ebiten --help
 ─┐ ┬┬ ┬   ┌─┐┌┐ ┬┌┬┐┌─┐┌┐┌
@@ -334,8 +319,66 @@ Usage:
   audioprism xy-ebiten
 
 Flags:
-  -f, --file string   log to file if specified
-  -l, --log           enable print plot point logging
+  -f, --file string        log to file if specified
+  -l, --log[=true|false]   enable print plot point logging
+
+$ go run ./cmd/audioprism-fyne --help
+┌─┐┬ ┬┌┬┐┬┌─┐┌─┐┬─┐┬┌─┐┌┬┐   ┌─┐┬ ┬┌┐┌┌─┐
+├─┤│ │ ││││ │├─┘├┬┘│└─┐│││───├┤ └┬┘│││├┤ 
+┴ ┴└─┘─┴┘┴└─┘┴  ┴└─┴└─┘┴ ┴   └   ┴ ┘└┘└─┘
+version v0.0.1-0.20261209191107-3d8b4260943e+dirty
+built 2026-12-09T19:11:07Z
+built with go1.27.3-X:nodwarf5
+
+audioprism with Fyne
+
+Usage:
+  audioprism-fyne
+  audioprism-fyne [command]
+
+Available Commands:
+  f                          with fyne
+  help                       Help about any command
+  xy                         X-Y Audio scope
+
+Flags:
+  -b, --bv[=true|false]     print the main module's version
+  -d, --info[=true|false]   print runtime/debug.BuildInfo
+
+Use "audioprism-fyne [command] --help" for more information about a command.
+
+$ go run ./cmd/audioprism-fyne f --help
+┌─┐┬ ┬┌┐┌┌─┐
+├┤ └┬┘│││├┤ 
+└   ┴ ┘└┘└─┘
+Audio Spectrogram Visualization with Fyne GUI
+
+Usage:
+  audioprism-fyne f
+
+Flags:
+  -b, --buf int                  size of audio buffer (default 32768)
+      --colors string            color scheme: heat, blue, grayscale, turbo, viridis, magma (default "heat")
+      --dft-size int             DFT size (power of 2, 64-8192) (default 1024)
+  -s, --fps[=true|false]         show fps
+  -y, --height int               initial window height (default 480)
+      --magnitude-max float      magnitude maximum (default 45)
+      --magnitude-min float      magnitude minimum
+      --magnitude-scale string   magnitude scale: log, linear (default "log")
+      --overlap float            samples overlap percentage (5-95), or a ratio (0.05-0.95) (default 0.5)
+  -u, --up int                   fps rate - 0 unlimits (default 60)
+  -k, --websocket string         websocket url (i.e. 'ws://127.0.0.1:8080/ws')
+  -x, --width int                initial window width (default 640)
+      --window string            window function: hann, hamming, bartlett, rectangular (default "hann")
+
+$ go run ./cmd/audioprism-fyne xy --help
+─┐ ┬┬ ┬
+┌┴┬┘└┬┘
+┴ └─ ┴ 
+X-Y Audio Oscilloscope
+
+Usage:
+  audioprism-fyne xy
 ```
 
 ## Dependency Graph

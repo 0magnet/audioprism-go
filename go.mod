@@ -5,6 +5,7 @@ go 1.26.10
 require (
 	fyne.io/fyne/v2 v2.8.4
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
+	github.com/0magnet/gio v0.10.4-0.20261209181235-8b8315401e74
 	github.com/0magnet/go-dsp v0.0.1-0.20261013221717-1ec76fa9affb
 	github.com/bitfield/script v0.25.2
 	github.com/gin-gonic/gin v1.12.0
@@ -14,11 +15,11 @@ require (
 	github.com/quic-go/quic-go v0.66.0
 	github.com/quic-go/webtransport-go v0.14.0
 	github.com/spf13/cobra v1.10.2
-	golang.org/x/mobile v0.0.0-20261202152028-1141fba19917
 	golang.org/x/net v0.65.0
 )
 
 require (
+	gioui.org/shader v1.0.9 // indirect
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
 	github.com/ivanpirog/coloredcobra v1.0.2-0.20261108023330-9f19e1d2ab67 // indirect
 )

@@ -1,7 +1,7 @@
 // Package wtaudio serves live audio over WebTransport (HTTP/3 over QUIC)
 // as an OPTIONAL alternative to the WebSocket path in cmd/a/wasm and
 // cmd/a/wasm. The WebSocket remains the default and is untouched by
-// anything here; the native clients (pkg/ui/tcell, fyne, gomobile) stay on
+// anything here; the native clients (pkg/ui/tcell, fyne, gio) stay on
 // it too, because they are normally pointed at a server on the same
 // machine and would pay for a QUIC stack in a cgo GUI build with nothing
 // to show for it.

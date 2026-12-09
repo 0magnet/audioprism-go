@@ -1,5 +1,5 @@
 // Package wscodec carries the wsaudio wire format over a WebSocket for
-// the Go ends of it — the servers and the tcell, fyne and gomobile
+// the Go ends of it — the servers and the tcell, fyne and gio
 // clients. The browser client does its own decoding through syscall/js.
 //
 // It is a package of its own rather than a file in wsaudio because the
