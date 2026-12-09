@@ -117,7 +117,7 @@ func init() {
 			RootCmd.Flags().BoolVarP(&tinyGo, "tinygo", "t", false, "compile wasm from source with tinygo")
 		}
 		if err == nil || err1 == nil {
-			RootCmd.Flags().StringVarP(&wasmPath, "wpath", "w", "cmd/a/wasm/wasm/b.go", "path to wasm source in dev mode")
+			RootCmd.Flags().StringVarP(&wasmPath, "wpath", "w", "./cmd/a/wasm/wasm", "package or file of the wasm source in dev mode")
 			RootCmd.Flags().IntVarP(&width, "width", "x", 640, "width of spectrogram display - set on wasm compilation")
 			RootCmd.Flags().IntVarP(&height, "height", "y", 480, "height of spectrogram display - set on wasm compilation")
 		}

@@ -77,7 +77,7 @@ run and their medians. `-r` sets the runs, `-s` the seconds of each run.
 
 `w` serves on port 8080 by default (`-p/--port`, `--bind` to limit the
 address). `--dev` and `--tinygo` compile the wasm from source (`--wpath` names
-it, `cmd/a/wasm/wasm/b.go` by default) instead of using the embedded build, and
+it, the package `./cmd/a/wasm/wasm` by default) instead of using the embedded build, and
 are offered only when `go` or `tinygo` is on the path; `-x` and `-y` set the
 display size at that compilation. `--wt`, `--wt-port` and `--wt-path` control
 the WebTransport endpoint, and `-s/--fps` shows the frame rate in the page.
@@ -325,7 +325,7 @@ Flags:
   -S, --shuffle[=true|false]    shuffle the playlist (only with --dir)
   -t, --tinygo[=true|false]     compile wasm from source with tinygo
   -x, --width int               width of spectrogram display - set on wasm compilation (default 640)
-  -w, --wpath string            path to wasm source in dev mode (default "cmd/a/wasm/wasm/b.go")
+  -w, --wpath string            package or file of the wasm source in dev mode (default "./cmd/a/wasm/wasm")
       --wt[=true|false]         also offer the audio over WebTransport (HTTP/3 over QUIC, UDP) for ?audio=wt; the WebSocket is unaffected and stays the default, and a WebTransport that fails to start is logged rather than fatal (default true)
       --wt-path string          WebTransport endpoint path (default "/wt")
       --wt-port int             UDP port for WebTransport (0 = the same number as --port; QUIC is UDP so the numbers can be shared, and sharing them keeps the browser's origin check happy)
