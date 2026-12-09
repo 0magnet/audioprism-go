@@ -36,7 +36,9 @@ func (r *Recorder) Frame(now time.Time, columns int) {
 
 // Report is what a benchmark run prints, as one JSON line.
 type Report struct {
-	Frontend string  `json:"frontend"`
+	Frontend string `json:"frontend"`
+	// Scene is what was drawn, where a frontend draws more than one.
+	Scene    string  `json:"scene,omitempty"`
 	Frames   int     `json:"frames"`
 	Columns  int     `json:"columns"`
 	FPS      float64 `json:"fps"`
