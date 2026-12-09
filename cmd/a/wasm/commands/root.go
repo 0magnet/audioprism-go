@@ -60,6 +60,13 @@ var (
 	//go:embed bundle.wasm
 	wasmBinary []byte
 
+	// knobsWasm is the knob grid drawn in the DOM, cmd/a/wasm/knobs, served
+	// at /knobs. w gen rebuilds it.
+	//go:embed knobs.wasm
+	knobsWasm []byte
+
+	benchOut string
+
 	ogImage, ogTitle, ogDescription string
 	wasmData                        []byte
 	wasmPath                        string
@@ -98,6 +105,7 @@ func init() {
 		"UDP port for WebTransport (0 = the same number as --port; QUIC is UDP so the "+
 			"numbers can be shared, and sharing them keeps the browser's origin check happy)")
 	RootCmd.Flags().StringVar(&wtPath, "wt-path", "/wt", "WebTransport endpoint path")
+	RootCmd.Flags().StringVar(&benchOut, "bench-out", "", "append the frame statistics the benchmark pages post to /bench-report to this file, one JSON line each; empty prints them")
 	_, err = script.Exec(`bash --help`).Bytes()
 	if err == nil {
 		_, err = script.Exec(`go help`).Bytes()
@@ -276,6 +284,8 @@ var RootCmd = &cobra.Command{
 			}
 			c.Writer.Flush()
 		})
+
+		benchRoutesAdd(r1)
 
 		r1.GET("/ws", func(c *gin.Context) {
 			var handler websocket.Handler
@@ -801,6 +811,7 @@ async function run() {
 var (
 	writePath string
 	wasmSrc   string
+	knobsSrc  string
 )
 
 func init() {
@@ -809,6 +820,7 @@ func init() {
 	genCmd.Flags().StringVarP(&writePath, "path", "p", "cmd/a/wasm/commands/", "path to write files")
 	genCmd.Flags().StringVarP(&wasmSrc, "wpath", "w", "cmd/a/wasm/wasm/", "path to wasm source")
 	genCmd.Flags().BoolVarP(&tinyGo, "tinygo", "t", false, "use tinygo")
+	genCmd.Flags().StringVar(&knobsSrc, "knobs-path", "./cmd/a/wasm/knobs", "package of the knob grid page")
 }
 
 var genCmd = &cobra.Command{
@@ -843,6 +855,14 @@ var genCmd = &cobra.Command{
 			if err != nil {
 				log.Fatal(err)
 			}
+		}
+		fmt.Println("compiling " + knobsSrc + " to " + writePath + "knobs.wasm")
+		knobs, err := wasmCompile(knobsSrc)
+		if err != nil {
+			log.Fatal(err)
+		}
+		if err := os.WriteFile(writePath+"knobs.wasm", knobs, 0o644); err != nil { //nolint:gosec // a build artifact, committed
+			log.Fatal(err)
 		}
 	},
 }
