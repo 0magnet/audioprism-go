@@ -64,11 +64,18 @@ frame as a function of time alone (`pkg/knobgrid`). Open it with
 It runs until the window is closed or Q is pressed, and needs no sound server.
 `--bench N` measures it as it does the spectrogram.
 
+Every contender but the DOM one at `/knobs` draws from the same atlas,
+`pkg/knobatlas`: each part of the panel drawn once on the CPU into one image,
+a knob for each whole degree, a ring for each count of LEDs lit, a readout's
+window and each character's dots.
+
 `w` serves the other contenders beside the spectrogram at `/`:
 
 | path | what |
 |---|---|
 | `/knobs` | the knob grid in the DOM from Go, built as chaosrack builds its knobs (`cmd/a/wasm/knobs`, embedded, rebuilt by `w gen`) |
+| `/knobs-webgl` | the knob grid from one atlas image (`pkg/knobatlas`) uploaded once as a WebGL texture: each frame fills one vertex buffer with every sprite and draws it in one call (`cmd/a/wasm/knobatlas`, embedded, rebuilt by `w gen`) |
+| `/knobs-sprites` | the same atlas as a PNG behind a DOM panel: an element for each knob, ring, readout window and character, each showing its sprite by `background-position`, with no shadows, gradients, filters or masks (the same module) |
 | `/gio` | `g`'s view built for the browser (`cmd/a/gio/wasm`), Gio drawing into WebGL; `?scene=knobs` for the knob grid. About 14 MB, so it is compiled on request and served only with `--dev`, from the repository root |
 
 `scripts/bench-frontends.sh` runs every contender of both scenes, interleaved,

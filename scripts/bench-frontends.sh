@@ -99,6 +99,8 @@ contenders() {
 		echo "gio-native native g --scene knobs --bench $secs"
 		echo "dom-wasm page /knobs?bench=$secs"
 		echo "gio-wasm page /gio?scene=knobs&bench=$secs"
+		echo "webgl-atlas page /knobs-webgl?bench=$secs"
+		echo "dom-sprites page /knobs-sprites?bench=$secs"
 		;;
 	*) echo "unknown scene $1" >&2; exit 2 ;;
 	esac

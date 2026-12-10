@@ -16,9 +16,12 @@ import (
 
 // The benchmark pages besides the spectrogram at /:
 //
-//	/knobs  the knob grid drawn in the DOM from Go, as chaosrack draws its panel
-//	/gio    the spectrogram drawn by Gio into a WebGL canvas, /gio?scene=knobs
-//	        the knob grid; compiled from cmd/a/gio/wasm on request, --dev only
+//	/knobs          the knob grid drawn in the DOM from Go, as chaosrack draws its panel
+//	/knobs-webgl    the knob grid from one atlas texture, every sprite in one WebGL draw
+//	/knobs-sprites  the knob grid in the DOM, each part an element showing a
+//	                piece of the same atlas by its background-position
+//	/gio            the spectrogram drawn by Gio into a WebGL canvas, /gio?scene=knobs
+//	                the knob grid; compiled from cmd/a/gio/wasm on request, --dev only
 //
 // Each takes ?bench=N and posts its frame statistics to /bench-report.
 
@@ -26,6 +29,9 @@ import (
 // than the rest of the binary's pages together, so it is compiled under
 // --dev rather than embedded.
 const gioWasmPackage = "./cmd/a/gio/wasm"
+
+// knobAtlasPackage is the page of /knobs-webgl and /knobs-sprites.
+const knobAtlasPackage = "./cmd/a/wasm/knobatlas"
 
 // wasmCompile builds pkg for js/wasm and returns the module.
 func wasmCompile(pkg string) ([]byte, error) {
@@ -85,6 +91,25 @@ func benchRoutesAdd(r *gin.Engine) {
 		if devMode {
 			var err error
 			if module, err = wasmCompile("./cmd/a/wasm/knobs"); err != nil {
+				c.String(http.StatusInternalServerError, err.Error())
+				return
+			}
+		}
+		c.Data(http.StatusOK, "application/wasm", module)
+	})
+	for path, title := range map[string]string{
+		"/knobs-webgl":   "audioprism knob grid (WebGL atlas)",
+		"/knobs-sprites": "audioprism knob grid (DOM sprites)",
+	} {
+		r.GET(path, func(c *gin.Context) {
+			benchPageServe(c, benchPage{Title: title, WasmURL: "/knobatlas.wasm"})
+		})
+	}
+	r.GET("/knobatlas.wasm", func(c *gin.Context) {
+		module := knobAtlasWasm
+		if devMode {
+			var err error
+			if module, err = wasmCompile(knobAtlasPackage); err != nil {
 				c.String(http.StatusInternalServerError, err.Error())
 				return
 			}

@@ -65,6 +65,11 @@ var (
 	//go:embed knobs.wasm
 	knobsWasm []byte
 
+	// knobAtlasWasm is the knob grid drawn from one atlas, cmd/a/wasm/knobatlas,
+	// served at /knobs-webgl and /knobs-sprites. w gen rebuilds it.
+	//go:embed knobatlas.wasm
+	knobAtlasWasm []byte
+
 	benchOut string
 
 	ogImage, ogTitle, ogDescription string
@@ -809,9 +814,10 @@ async function run() {
 `
 
 var (
-	writePath string
-	wasmSrc   string
-	knobsSrc  string
+	writePath    string
+	wasmSrc      string
+	knobsSrc     string
+	knobAtlasSrc string
 )
 
 func init() {
@@ -821,6 +827,7 @@ func init() {
 	genCmd.Flags().StringVarP(&wasmSrc, "wpath", "w", "cmd/a/wasm/wasm/", "path to wasm source")
 	genCmd.Flags().BoolVarP(&tinyGo, "tinygo", "t", false, "use tinygo")
 	genCmd.Flags().StringVar(&knobsSrc, "knobs-path", "./cmd/a/wasm/knobs", "package of the knob grid page")
+	genCmd.Flags().StringVar(&knobAtlasSrc, "knob-atlas-path", knobAtlasPackage, "package of the knob grid atlas pages")
 }
 
 var genCmd = &cobra.Command{
@@ -862,6 +869,14 @@ var genCmd = &cobra.Command{
 			log.Fatal(err)
 		}
 		if err := os.WriteFile(writePath+"knobs.wasm", knobs, 0o644); err != nil { //nolint:gosec // a build artifact, committed
+			log.Fatal(err)
+		}
+		fmt.Println("compiling " + knobAtlasSrc + " to " + writePath + "knobatlas.wasm")
+		knobAtlas, err := wasmCompile(knobAtlasSrc)
+		if err != nil {
+			log.Fatal(err)
+		}
+		if err := os.WriteFile(writePath+"knobatlas.wasm", knobAtlas, 0o644); err != nil { //nolint:gosec // a build artifact, committed
 			log.Fatal(err)
 		}
 	},
