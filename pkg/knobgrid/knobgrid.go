@@ -92,11 +92,23 @@ func LitList(v float64) string {
 
 // Readout is what the display says for v: 0 to 99.9, ReadoutChars wide.
 func Readout(v float64) string {
-	s := strconv.FormatFloat(v*99.9, 'f', 1, 64)
-	for len(s) < ReadoutChars {
-		s = " " + s
+	text := ReadoutText(v)
+	return string(text[:])
+}
+
+// ReadoutText is Readout without allocating, for a frame that must not.
+func ReadoutText(v float64) [ReadoutChars]byte {
+	var digits [16]byte
+	s := strconv.AppendFloat(digits[:0], v*99.9, 'f', 1, 64)
+	var text [ReadoutChars]byte
+	pad := max(0, ReadoutChars-len(s))
+	for i := range text {
+		text[i] = ' '
+		if i >= pad && i-pad < len(s) {
+			text[i] = s[i-pad]
+		}
 	}
-	return s
+	return text
 }
 
 // glyphs is the HD44780 5x7 font for what a readout says, as chaosrack's
