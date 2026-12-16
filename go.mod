@@ -3,7 +3,7 @@ module github.com/0magnet/audioprism-go
 go 1.26.10
 
 require (
-	fyne.io/fyne/v2 v2.8.4
+	fyne.io/fyne/v2 v2.8.5
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/gio v0.10.4-0.20261209181235-8b8315401e74
 	github.com/0magnet/go-dsp v0.0.1-0.20261013221717-1ec76fa9affb
@@ -60,7 +60,7 @@ require (
 	github.com/hack-pad/go-indexeddb v0.3.2 // indirect
 	github.com/hack-pad/safejs v0.1.1 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/itchyny/gojq v0.12.20 // indirect
+	github.com/itchyny/gojq v0.12.21 // indirect
 	github.com/itchyny/timefmt-go v0.1.9 // indirect
 	github.com/jeandeaual/go-locale v0.0.0-20250612000132-0ef82f21eade // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
@@ -88,7 +88,7 @@ require (
 	go.mongodb.org/mongo-driver/v2 v2.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/arch v0.34.0 // indirect
-	golang.org/x/crypto v0.61.0 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/exp/shiny v0.0.0-20261214193729-c46b427933ef // indirect
 	golang.org/x/image v0.49.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
