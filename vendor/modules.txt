@@ -234,7 +234,7 @@ github.com/fyne-io/image/ico
 # github.com/fyne-io/oksvg v0.2.1-0.20260918172519-a9af55fa95d9
 ## explicit; go 1.19
 github.com/fyne-io/oksvg
-# github.com/gabriel-vasile/mimetype v1.4.16
+# github.com/gabriel-vasile/mimetype v1.4.17
 ## explicit; go 1.24
 github.com/gabriel-vasile/mimetype
 github.com/gabriel-vasile/mimetype/internal/cdf
@@ -583,7 +583,7 @@ golang.org/x/crypto/chacha20poly1305
 golang.org/x/crypto/internal/alias
 golang.org/x/crypto/internal/poly1305
 golang.org/x/crypto/sha3
-# golang.org/x/exp/shiny v0.0.0-20261217223541-e6460879a3b2
+# golang.org/x/exp/shiny v0.0.0-20261218190411-d2ce13eaf1d9
 ## explicit; go 1.26.0
 golang.org/x/exp/shiny/iconvg
 golang.org/x/exp/shiny/iconvg/internal/gradient
