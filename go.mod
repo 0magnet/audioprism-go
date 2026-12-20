@@ -7,12 +7,12 @@ require (
 	github.com/0magnet/calvin v0.0.1-0.20261209190639-8ddf7a030c9a
 	github.com/0magnet/gio v0.10.4-0.20261209181235-8b8315401e74
 	github.com/0magnet/go-dsp v0.0.1-0.20261013221717-1ec76fa9affb
-	github.com/bitfield/script v0.25.2
+	github.com/bitfield/script v0.25.3
 	github.com/gin-gonic/gin v1.12.0
 	github.com/go-gl/glfw/v3.4/glfw v0.1.0-pre.2
 	github.com/hajimehoshi/ebiten/v2 v2.10.7
 	github.com/jfreymuth/pulse v0.1.3
-	github.com/quic-go/quic-go v0.66.0
+	github.com/quic-go/quic-go v0.67.0
 	github.com/quic-go/webtransport-go v0.14.0
 	github.com/spf13/cobra v1.10.2
 	golang.org/x/net v0.65.0

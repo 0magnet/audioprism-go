@@ -126,7 +126,7 @@ github.com/anthonynsimon/bild/blur
 github.com/anthonynsimon/bild/clone
 github.com/anthonynsimon/bild/convolution
 github.com/anthonynsimon/bild/parallel
-# github.com/bitfield/script v0.25.2
+# github.com/bitfield/script v0.25.3
 ## explicit; go 1.25.0
 github.com/bitfield/script
 # github.com/bytedance/gopkg v0.1.4
@@ -479,7 +479,7 @@ github.com/pelletier/go-toml/v2/unstable
 # github.com/quic-go/qpack v0.6.0
 ## explicit; go 1.24
 github.com/quic-go/qpack
-# github.com/quic-go/quic-go v0.66.0
+# github.com/quic-go/quic-go v0.67.0
 ## explicit; go 1.26.0
 github.com/quic-go/quic-go
 github.com/quic-go/quic-go/http3
