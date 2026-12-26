@@ -129,7 +129,7 @@ github.com/anthonynsimon/bild/parallel
 # github.com/bitfield/script v0.25.3
 ## explicit; go 1.25.0
 github.com/bitfield/script
-# github.com/bytedance/gopkg v0.1.4
+# github.com/bytedance/gopkg v0.2.0
 ## explicit; go 1.18
 github.com/bytedance/gopkg/lang/dirtmake
 # github.com/bytedance/sonic v1.16.0
@@ -258,13 +258,14 @@ github.com/gdamore/tcell/v3/vt
 # github.com/gin-contrib/sse v1.2.1
 ## explicit; go 1.26.10
 github.com/gin-contrib/sse
-# github.com/gin-gonic/gin v1.12.0
-## explicit; go 1.25.0
+# github.com/gin-gonic/gin v1.13.0
+## explicit; go 1.26.0
 github.com/gin-gonic/gin
 github.com/gin-gonic/gin/binding
 github.com/gin-gonic/gin/codec/json
 github.com/gin-gonic/gin/internal/bytesconv
 github.com/gin-gonic/gin/internal/fs
+github.com/gin-gonic/gin/internal/querybody
 github.com/gin-gonic/gin/render
 # github.com/go-gl/gl v0.0.0-20260331235117-4566fea9a276
 ## explicit; go 1.12
